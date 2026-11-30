@@ -1,8 +1,8 @@
 {
   "sursa": "bdns_catalog",
-  "versiune": "20261123-34d60efd",
-  "amprenta": "34d60efd723764f4ed486a149da1726523a8b0cb4e2b375d1b7137761c26e434",
-  "creat_utc": "2026-11-23T15:20:48+00:00",
+  "versiune": "20261130-7691468f",
+  "amprenta": "7691468f89d6dc7bde56696c3e9367f009cb37bc1699af07311e0e4c00d1afe5",
+  "creat_utc": "2026-11-30T16:13:16+00:00",
   "descarcat_in": "actions",
   "nume": "Base de Datos Nacional de Subvenciones (BDNS) – catálogo de convocatorias con su detalle, API REST del SNPSAP",
   "editor": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
@@ -12,16 +12,16 @@
   "fisiere_brute": [
     {
       "fisier": "catalog.jsonl",
-      "octeti": 387205582,
-      "sha256": "f4e766a4a0eabf648bcd081c49c5f07206a63c5233e897ce63fc36cf88625f91"
+      "octeti": 387921815,
+      "sha256": "1e391142e1c4b2e907631dd8d8c353155d266aba8e9952ffa6efd14529083bf7"
     }
   ],
   "produse": [
     {
       "fisier": "bdns_catalog.parquet",
-      "randuri": 140724,
-      "octeti": 66861955,
-      "sha256": "af753023f175905c0b7fc93f7b93929271164ab42254632be6e23a9f68daf842",
+      "randuri": 141185,
+      "octeti": 67014854,
+      "sha256": "460adedfbcd4b817f744f03ed5bd60dc2d6dcb0df692dfaa24a5d4a6563666fb",
       "coloane": {
         "numeroConvocatoria": "string",
         "id": "int64",
@@ -57,20 +57,20 @@
   ],
   "profil": {
     "fereastra": [
-      "2024-11-23",
-      "2026-11-23"
+      "2024-11-30",
+      "2026-11-30"
     ],
-    "convocari": 140724,
-    "din_anterior": 140845,
-    "noi": 1382,
-    "reimprospatate_tinta": 5160,
-    "cereri_facute": 6542,
+    "convocari": 141185,
+    "din_anterior": 140724,
+    "noi": 1774,
+    "reimprospatate_tinta": 5196,
+    "cereri_facute": 6970,
     "erori": 0,
     "ramase_pentru_continuare": 0,
-    "cu_detaliu": 140724,
+    "cu_detaliu": 141185,
     "fara_detaliu": 0,
-    "canonice_cu_detaliu_intreg": 46326,
-    "instrumentale_rand_subtire": 94398
+    "canonice_cu_detaliu_intreg": 46412,
+    "instrumentale_rand_subtire": 94773
   },
   "verificari": [
     {
@@ -91,15 +91,15 @@
     {
       "verificare": "randuri_minim:bdns_catalog.parquet",
       "rezultat": "TRECE",
-      "detaliu": "140724 rânduri, minim 50000"
+      "detaliu": "141185 rânduri, minim 50000"
     },
     {
       "verificare": "scadere_randuri:bdns_catalog.parquet",
       "rezultat": "TRECE",
-      "detaliu": "140845 -> 140724 (-0.1%); prag −20%"
+      "detaliu": "140724 -> 141185 (+0.3%); prag −20%"
     }
   ],
-  "versiunea_anterioara": "20261116-f135b000",
+  "versiunea_anterioara": "20261123-34d60efd",
   "rezultat": "TRECE",
-  "rulare": "45197100401"
+  "rulare": "46451073634"
 }
