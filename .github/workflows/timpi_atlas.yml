@@ -1,0 +1,101 @@
+name: timpi_atlas
+
+# Recalculează timpii cu mașina din `atlas` (strat_semantic/seturi/timpi/calculeaza.py, rețea OSRM pe extrasul OSM)
+# pe runner-ul `munca` (minute nelimitate). Codul și datele rămân în `atlas` (privat); aici se citește depozitul cu
+# secretul ATLAS_TOKEN (token fin, doar xmarinv/atlas: Contents read+write, Pull requests read+write).
+# Rezultatul (date_validate/timpi_sat.parquet + rezultate/) se împinge pe o ramură nouă din `atlas`, cu PR deschis; nu pe main.
+# `munca` e public: jurnalul NU trebuie să arate date din `atlas`, de aceea tot ce scrie calculul merge într-un fișier și
+# se afișează doar numărătorile finale.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Ramura din atlas cu coordonatele de folosit"
+        required: false
+        default: "main"
+      tipuri:
+        description: "Tipurile de destinație de recalculat (separate prin spațiu; calcul parțial, pentru toate satele)"
+        required: false
+        default: "spital_urgente spital_urgente_oricare"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: timpi_atlas
+  cancel-in-progress: false
+
+jobs:
+  timpi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      ATLAS_TOKEN: ${{ secrets.ATLAS_TOKEN }}
+    steps:
+      - name: Secretul ATLAS_TOKEN există?
+        run: |
+          if [ -z "$ATLAS_TOKEN" ]; then
+            echo "::error::Lipsește secretul ATLAS_TOKEN (Settings -> Secrets and variables -> Actions din xmarinv/munca)."; exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          repository: xmarinv/atlas
+          token: ${{ secrets.ATLAS_TOKEN }}
+          ref: ${{ inputs.ref }}
+          path: atlas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+      - name: Spațiu pe disc și memorie de rezervă (swap) pentru OSRM
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true
+          sudo swapoff -a || true
+          sudo fallocate -l 12G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+      - run: pip install pyyaml shapely duckdb pandas pyarrow scipy numpy
+      - name: Comanda (mod rute, calcul parțial)
+        env:
+          TIPURI: ${{ inputs.tipuri }}
+        run: |
+          python3 - <<'PY'
+          import os, yaml
+          p = 'atlas/strat_semantic/descarcari/osm_geofabrik/comanda.yaml'
+          c = yaml.safe_load(open(p, encoding='utf-8'))
+          c['mod'] = 'rute'
+          c['construieste'] = True
+          c['partial'] = {'tipuri': os.environ['TIPURI'].split()}
+          yaml.safe_dump(c, open(p, 'w', encoding='utf-8'), allow_unicode=True, sort_keys=False, width=200)
+          print('mod rute, tipuri:', c['partial']['tipuri'])
+          PY
+      - name: Calculul (jurnal în fișier, nu în jurnalul public)
+        run: |
+          cd atlas
+          set +e
+          python3 strat_semantic/descarcari/osm_geofabrik/descarca.py > /tmp/jurnal.txt 2>&1
+          cod=$?
+          echo "cod de ieșire: $cod; linii în jurnal: $(wc -l < /tmp/jurnal.txt)"
+          # doar mesajul ultimei erori, fără date
+          [ $cod -ne 0 ] && grep -E "^(\w+Error|Traceback|subprocess)" /tmp/jurnal.txt | tail -n 3
+          exit $cod
+      - name: Numărători (fără date din atlas)
+        run: |
+          cd atlas
+          python3 -I - <<'PY'
+          import pandas as pd
+          t = pd.read_parquet('strat_semantic/date_validate/timpi_sat.parquet')
+          print('rânduri:', len(t))
+          print(t['retea_osm'].astype(str).value_counts().to_string())
+          PY
+      - name: Ramură nouă în atlas + PR
+        env:
+          GH_TOKEN: ${{ secrets.ATLAS_TOKEN }}
+          REF: ${{ inputs.ref }}
+        run: |
+          cd atlas
+          git config user.name "timpi-bot"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b "timpi-${GITHUB_RUN_ID}"
+          git add strat_semantic/date_validate/timpi_sat.parquet strat_semantic/descarcari/osm_geofabrik/rezultate 2>/dev/null || true
+          git diff --cached --quiet && { echo "Nicio schimbare."; exit 0; }
+          git commit -q -m "timpi: recalcul parțial (${{ inputs.tipuri }}) pe ramura ${REF}, rularea munca ${GITHUB_RUN_ID}"
+          git push -q origin "HEAD:timpi-${GITHUB_RUN_ID}"
+          gh api repos/xmarinv/atlas/pulls -f title="timpi: recalcul parțial (${{ inputs.tipuri }})" -f head="timpi-${GITHUB_RUN_ID}" -f base="${REF}" -f body="Rezultat al workflow-ului timpi_atlas din xmarinv/munca (rularea ${GITHUB_RUN_ID}). De verificat înainte de îmbinare: verifica.py și diferențele de timp pe sate." --jq .html_url
