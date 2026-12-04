@@ -74,5 +74,13 @@ jobs:
           git add strat_semantic/geocodare/rezultate
           git diff --cached --quiet && { echo "Nicio schimbare."; exit 0; }
           git commit -q -m "geocodare: rezultate (${{ inputs.mod }}), rularea munca ${GITHUB_RUN_ID}"
+          git checkout -q -- .   # comanda.yaml modificată local nu trebuie să blocheze rebase-ul
           git pull -q --rebase origin "$REF"
           git push -q origin "HEAD:$REF"
+      - name: Rezultatele și ca artefact (plasă de siguranță, dacă împingerea eșuează)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rezultate-geocodare
+          path: atlas/strat_semantic/geocodare/rezultate/
+          retention-days: 7
