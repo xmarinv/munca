@@ -1,0 +1,78 @@
+name: geocodare_atlas
+
+# Rulează geocodarea din `atlas` (strat_semantic/geocodare/geocodeaza.py, un `mod` din comanda.yaml) pe runner-ul `munca`
+# (minute nelimitate, rețea deschisă). Codul și datele rămân în `atlas` (privat); aici se citește depozitul cu secretul
+# ATLAS_TOKEN (Contents read+write pe xmarinv/atlas). Rezultatul (strat_semantic/geocodare/rezultate/) se împinge înapoi
+# pe aceeași ramură `ref` din atlas, fără PR. `munca` e public: jurnalul arată doar numărători agregate, nu date din atlas.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Ramura din atlas care conține modul de rulat (nu main, rezultatul se împinge pe ea)"
+        required: true
+      mod:
+        description: "Modul din geocodeaza.py (de ex. cartociudad_consultorii)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geocodare_atlas
+  cancel-in-progress: false
+
+jobs:
+  geocodare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      ATLAS_TOKEN: ${{ secrets.ATLAS_TOKEN }}
+    steps:
+      - name: Secretul ATLAS_TOKEN există?
+        run: |
+          if [ -z "$ATLAS_TOKEN" ]; then
+            echo "::error::Lipsește secretul ATLAS_TOKEN (Settings -> Secrets and variables -> Actions din xmarinv/munca)."; exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          repository: xmarinv/atlas
+          token: ${{ secrets.ATLAS_TOKEN }}
+          ref: ${{ inputs.ref }}
+          path: atlas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml duckdb pandas
+      - name: Comanda
+        env:
+          MOD: ${{ inputs.mod }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          p = 'atlas/strat_semantic/geocodare/comanda.yaml'
+          t = open(p, encoding='utf-8').read()
+          t = re.sub(r'(?m)^mod:.*$', 'mod: ' + os.environ['MOD'], t)
+          open(p, 'w', encoding='utf-8').write(t)
+          print('mod:', os.environ['MOD'])
+          PY
+      - name: Geocodarea (jurnal în fișier; se afișează doar numărătorile finale)
+        run: |
+          cd atlas
+          set +e
+          python3 strat_semantic/geocodare/geocodeaza.py > /tmp/jurnal.txt 2>&1
+          cod=$?
+          echo "cod de ieșire: $cod; linii în jurnal: $(wc -l < /tmp/jurnal.txt)"
+          if [ $cod -eq 0 ]; then grep -E "^[a-z_]+: [0-9]+$|^  [a-z_]+: [0-9]+$" /tmp/jurnal.txt; else grep -E "^(\w+Error|Traceback)" /tmp/jurnal.txt | tail -n 3; fi
+          exit $cod
+      - name: Rezultatele înapoi pe ramura din atlas (și parțiale, la eroare)
+        if: always()
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          cd atlas
+          git config user.name "geocodare-bot"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add strat_semantic/geocodare/rezultate
+          git diff --cached --quiet && { echo "Nicio schimbare."; exit 0; }
+          git commit -q -m "geocodare: rezultate (${{ inputs.mod }}), rularea munca ${GITHUB_RUN_ID}"
+          git pull -q --rebase origin "$REF"
+          git push -q origin "HEAD:$REF"
