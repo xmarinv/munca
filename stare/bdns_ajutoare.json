@@ -1,10 +1,10 @@
 {
   "sursa": "bdns_ajutoare",
-  "pornit_utc": "2026-11-30T16:24:57+00:00",
+  "pornit_utc": "2026-12-07T16:10:03+00:00",
   "rezultat": "publicat",
   "noutati": [],
-  "amprenta": "3cf7350b3d410673f41d273417141fc48a08cb463ef8c411d0dbe0340ce1f37d",
-  "versiune": "20261130-3cf7350b",
+  "amprenta": "5f69adc4e55cf631cda1386dfe13f42ce1873d20da05b668fe92aaf445bc9759",
+  "versiune": "20261207-5f69adc4",
   "verificari": [
     {
       "verificare": "brut_nu_e_html:bdns_catalog-ultima/bdns_catalog.parquet",
@@ -84,12 +84,12 @@
     {
       "verificare": "randuri_minim:ajutoare.parquet",
       "rezultat": "TRECE",
-      "detaliu": "5474 rânduri, minim 1000"
+      "detaliu": "5083 rânduri, minim 1000"
     },
     {
       "verificare": "scadere_randuri:ajutoare.parquet",
       "rezultat": "TRECE",
-      "detaliu": "5347 -> 5474 (+2.4%); prag −40%"
+      "detaliu": "5474 -> 5083 (-7.1%); prag −40%"
     },
     {
       "verificare": "schema:ajutoare_arii.parquet",
@@ -99,13 +99,13 @@
     {
       "verificare": "randuri_minim:ajutoare_arii.parquet",
       "rezultat": "TRECE",
-      "detaliu": "5542 rânduri, minim 1000"
+      "detaliu": "5147 rânduri, minim 1000"
     },
     {
       "verificare": "scadere_randuri:ajutoare_arii.parquet",
       "rezultat": "TRECE",
-      "detaliu": "5410 -> 5542 (+2.4%); prag −40%"
+      "detaliu": "5542 -> 5147 (-7.1%); prag −40%"
     }
   ],
-  "terminat_utc": "2026-11-30T16:25:25+00:00"
+  "terminat_utc": "2026-12-07T16:10:28+00:00"
 }
