@@ -1,8 +1,8 @@
 {
   "sursa": "bdns_ajutoare",
-  "versiune": "20261207-5f69adc4",
-  "amprenta": "5f69adc4e55cf631cda1386dfe13f42ce1873d20da05b668fe92aaf445bc9759",
-  "creat_utc": "2026-12-07T16:10:19+00:00",
+  "versiune": "20261214-0c4dce38",
+  "amprenta": "0c4dce38d49e74fb80617c7458da98e4f7f7186272dea734a9bb8d976d7ba965",
+  "creat_utc": "2026-12-14T21:33:49+00:00",
   "descarcat_in": "actions",
   "nume": "Ayudas de la BDNS que se pueden solicitar, con su ámbito territorial (derivado del catálogo BDNS)",
   "editor": "Intervención General de la Administración del Estado (IGAE) – BDNS; INE; Eurostat (legarea: munca)",
@@ -12,36 +12,36 @@
   "fisiere_brute": [
     {
       "fisier": "bdns_catalog-ultima/bdns_catalog.parquet",
-      "url": "release bdns_catalog-ultima (versiunea 20261207-e7a13479)",
-      "descarcat_utc": "2026-12-07T16:10:07Z",
-      "octeti": 67053695,
-      "sha256": "5c8f25d860eafa524846de6f32f844281b8575670670010fec10177eb1b9d3cd"
+      "url": "release bdns_catalog-ultima (versiunea 20261214-f4653070)",
+      "descarcat_utc": "2026-12-14T21:33:35Z",
+      "octeti": 66921319,
+      "sha256": "98843a0ab74c3e26a9e9eb7e264803899d203d5172d2848275e0d315ff8c1037"
     },
     {
       "fisier": "bdns_catalog-ultima/manifest.json",
-      "url": "release bdns_catalog-ultima (versiunea 20261207-e7a13479)",
-      "descarcat_utc": "2026-12-07T16:10:07Z",
+      "url": "release bdns_catalog-ultima (versiunea 20261214-f4653070)",
+      "descarcat_utc": "2026-12-14T21:33:35Z",
       "octeti": 3352,
-      "sha256": "824ee24cfd470bd4e87dda53a62c235614c4af2da1ac9d72eda444291c3fdb2b"
+      "sha256": "7ea5fd46b456aed4da0c43b6cc16191116c0bc3e323f69949c96f5fbcce93ed8"
     },
     {
       "fisier": "teritorii-ultima/ine_municipii.parquet",
       "url": "release teritorii-ultima (versiunea 20261103-51dbf601)",
-      "descarcat_utc": "2026-12-07T16:10:09Z",
+      "descarcat_utc": "2026-12-14T21:33:36Z",
       "octeti": 84904,
       "sha256": "3b3e9a3980e828609c36d3da4027e5b35b3473ad42782c314b5d3046c5a0bafa"
     },
     {
       "fisier": "teritorii-ultima/lau_nuts_es.parquet",
       "url": "release teritorii-ultima (versiunea 20261103-51dbf601)",
-      "descarcat_utc": "2026-12-07T16:10:09Z",
+      "descarcat_utc": "2026-12-14T21:33:36Z",
       "octeti": 275999,
       "sha256": "84f26a1751b3d224bdd9893027ad8bb9678f271852a706caf381d39cd287f96b"
     },
     {
       "fisier": "teritorii-ultima/manifest.json",
       "url": "release teritorii-ultima (versiunea 20261103-51dbf601)",
-      "descarcat_utc": "2026-12-07T16:10:09Z",
+      "descarcat_utc": "2026-12-14T21:33:36Z",
       "octeti": 6351,
       "sha256": "9ba9d11a9b8287831861868ab1a17d8d4728259dbeaf67e7df6a3752312dac25"
     },
@@ -49,7 +49,7 @@
       "fisier": "azi.txt",
       "url": "ziua rulării",
       "octeti": 10,
-      "sha256": "b90a0e1b6b84f3d973436d87e3c61bf96bc1e26f0580b07a028a91a1a1325a3d"
+      "sha256": "490ac63d84eae16b467da3029172cc89f834c46a2c7b387f8f6889d7f1705c26"
     },
     {
       "fisier": "cod.txt",
@@ -61,9 +61,9 @@
   "produse": [
     {
       "fisier": "ajutoare.parquet",
-      "randuri": 5083,
-      "octeti": 897168,
-      "sha256": "63e7d30b69eb6806b30fffb038c253745b74bc671900d7216f1a713bc84f58b3",
+      "randuri": 5020,
+      "octeti": 889574,
+      "sha256": "a5a9790b4069185c902741429a35c6569cab26bf04fab4e1d3e4c244a90585e8",
       "coloane": {
         "numeroConvocatoria": "string",
         "id": "int64",
@@ -102,9 +102,9 @@
     },
     {
       "fisier": "ajutoare_arii.parquet",
-      "randuri": 5147,
-      "octeti": 44816,
-      "sha256": "4af9820b9ffbab517260ba6813b26920d8148dd135a797642bc6aafb1516811b",
+      "randuri": 5080,
+      "octeti": 44209,
+      "sha256": "5e65852d0a926dbac5a3d6f9e026bf099952d41d193f267ce406bd5776a036df",
       "coloane": {
         "numeroConvocatoria": "large_string",
         "arie_tip": "large_string",
@@ -116,39 +116,39 @@
   ],
   "profil": [
     {
-      "valabil_la": "2026-12-07",
-      "convocari": 5083,
+      "valabil_la": "2026-12-14",
+      "convocari": 5020,
       "pe_stare": {
-        "termen in text": 2621,
-        "deschisa": 2258,
-        "se deschide": 204
+        "termen in text": 2615,
+        "deschisa": 2154,
+        "se deschide": 251
       },
-      "termen_citit_din_text": 335,
-      "legate_de_teritoriu": 4682,
-      "doar_pagina": 401,
+      "termen_citit_din_text": 329,
+      "legate_de_teritoriu": 4606,
+      "doar_pagina": 414,
       "pe_arie": {
-        "muni": 3111,
-        "ccaa": 993,
-        "prov": 456,
-        "doar_pagina": 419,
-        "stat": 85,
-        "insula": 83
+        "muni": 2999,
+        "ccaa": 1015,
+        "prov": 470,
+        "doar_pagina": 427,
+        "stat": 87,
+        "insula": 82
       },
       "pe_metoda": {
-        "municipal": 3111,
-        "emitent": 1044,
-        "diputacion": 389,
-        "alte organisme": 332,
-        "emitent ingustat de regiuni": 101,
-        "asociere de municipii / entitate locala menor": 85,
-        "cabildo/consell": 83,
+        "municipal": 2999,
+        "emitent": 1069,
+        "diputacion": 401,
+        "alte organisme": 338,
+        "emitent ingustat de regiuni": 102,
+        "asociere de municipii / entitate locala menor": 87,
+        "cabildo/consell": 82,
         "municipiu negasit": 2
       },
       "pe_emitent": {
-        "LOCAL": 3665,
-        "AUTONOMICA": 989,
-        "OTROS": 319,
-        "ESTADO": 110
+        "LOCAL": 3566,
+        "AUTONOMICA": 1012,
+        "OTROS": 330,
+        "ESTADO": 112
       }
     }
   ],
@@ -231,12 +231,12 @@
     {
       "verificare": "randuri_minim:ajutoare.parquet",
       "rezultat": "TRECE",
-      "detaliu": "5083 rânduri, minim 1000"
+      "detaliu": "5020 rânduri, minim 1000"
     },
     {
       "verificare": "scadere_randuri:ajutoare.parquet",
       "rezultat": "TRECE",
-      "detaliu": "5474 -> 5083 (-7.1%); prag −40%"
+      "detaliu": "5083 -> 5020 (-1.2%); prag −40%"
     },
     {
       "verificare": "schema:ajutoare_arii.parquet",
@@ -246,15 +246,15 @@
     {
       "verificare": "randuri_minim:ajutoare_arii.parquet",
       "rezultat": "TRECE",
-      "detaliu": "5147 rânduri, minim 1000"
+      "detaliu": "5080 rânduri, minim 1000"
     },
     {
       "verificare": "scadere_randuri:ajutoare_arii.parquet",
       "rezultat": "TRECE",
-      "detaliu": "5542 -> 5147 (-7.1%); prag −40%"
+      "detaliu": "5147 -> 5080 (-1.3%); prag −40%"
     }
   ],
-  "versiunea_anterioara": "20261130-3cf7350b",
+  "versiunea_anterioara": "20261207-5f69adc4",
   "rezultat": "TRECE",
-  "rulare": "47854282297"
+  "rulare": "49390841901"
 }
