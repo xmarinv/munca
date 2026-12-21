@@ -1,10 +1,10 @@
 {
   "sursa": "bdns_catalog",
-  "pornit_utc": "2026-12-14T20:57:08+00:00",
+  "pornit_utc": "2026-12-21T11:53:00+00:00",
   "rezultat": "publicat",
   "noutati": [],
-  "amprenta": "f4653070ce7a88cf663c5b26e85e18f4e62bcefbff364f323a07b1049d37e9f8",
-  "versiune": "20261214-f4653070",
+  "amprenta": "6687adee88fc83825378ba5df687c98cf6b0a4ab02e9600c20c1d348d308b524",
+  "versiune": "20261221-6687adee",
   "verificari": [
     {
       "verificare": "brut_nu_e_html:catalog.jsonl",
@@ -24,13 +24,13 @@
     {
       "verificare": "randuri_minim:bdns_catalog.parquet",
       "rezultat": "TRECE",
-      "detaliu": "141216 rânduri, minim 50000"
+      "detaliu": "140929 rânduri, minim 50000"
     },
     {
       "verificare": "scadere_randuri:bdns_catalog.parquet",
       "rezultat": "TRECE",
-      "detaliu": "141550 -> 141216 (-0.2%); prag −20%"
+      "detaliu": "141216 -> 140929 (-0.2%); prag −20%"
     }
   ],
-  "terminat_utc": "2026-12-14T21:28:00+00:00"
+  "terminat_utc": "2026-12-21T12:29:46+00:00"
 }
